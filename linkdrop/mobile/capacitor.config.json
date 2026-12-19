@@ -1,0 +1,12 @@
+{
+  "appId": "com.linkdrop.app",
+  "appName": "LinkDrop",
+  "webDir": "www",
+  "backgroundColor": "#0f1115",
+  "android": { "appendUserAgent": "LinkDropApp" },
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true,
+    "allowNavigation": ["*"]
+  }
+}

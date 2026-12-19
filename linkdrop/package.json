@@ -1,0 +1,30 @@
+{
+  "name": "linkdrop",
+  "version": "1.0.0",
+  "description": "Share files, text and your PC screen between phone and PC",
+  "main": "desktop/main.js",
+  "author": "LinkDrop",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "headless": "node core/cli.js",
+    "dist": "electron-builder --win --publish never",
+    "dist:dir": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.linkdrop.desktop",
+    "productName": "LinkDrop",
+    "directories": { "output": "dist" },
+    "files": ["desktop/**", "core/**", "ui/**", "build/icon.png", "package.json"],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] }]
+    },
+    "nsis": { "oneClick": true, "perMachine": false, "artifactName": "LinkDrop-Setup.${ext}" },
+    "portable": { "artifactName": "LinkDrop-Portable.${ext}" }
+  }
+}
